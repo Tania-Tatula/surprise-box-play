@@ -68,7 +68,7 @@ body:has(.welcome):before,body:has(.welcome) footer{display:none}
 .welcome button:after{font-size:22px;line-height:1}
 @media(max-height:600px){.welcome svg{height:25svh}.welcome .actions{margin-top:10px}.welcome button{padding:11px 18px}.welcome h1{font-size:32px}.wordmark,.welcome p{margin:6px auto}}
 body:has(.board){justify-content:flex-start}html{overflow-y:scroll}.cell .pieces .pawn{position:absolute;animation:none;transform:translate(-50%,-50%)}.cell .pieces .moving{animation:step .19s ease-out}@keyframes step{50%{transform:translate(-50%,-75%)}}.code{font-size:clamp(23px,7vw,37px);letter-spacing:3px}#action{min-height:65px}.cell .pieces .active{z-index:4}
-.home:has(.aboutGame) svg{height:min(26svh,235px)}.home:has(.aboutGame) h1{font-size:clamp(38px,6svh,62px)}.home .teaser{font-size:15px;margin:12px auto 6px}.aboutGame{margin:0 auto;max-width:415px;font-size:15px}.aboutGame summary{width:fit-content;margin:auto;padding:7px 16px;color:#105479;border-radius:20px;background:#ffffffb0}.aboutGame[open]{padding:10px 16px 4px;border-radius:18px;background:#ffffffd9}.aboutGame[open] summary{background:#e4f6ff}.aboutGame p{color:#23495d}.aboutGame+.actions{margin-top:10px}@media(max-height:720px){.home:has(.aboutGame) svg{height:18svh}.aboutGame+.actions button{padding:12px 18px}}</style><script>/*Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
+.home:has(.aboutGame) svg{height:min(26svh,235px)}.home:has(.aboutGame) h1{font-size:clamp(38px,6svh,62px)}.home .teaser{font-size:15px;margin:12px auto 6px}.aboutGame{margin:0 auto;max-width:415px;font-size:15px}.aboutGame summary{width:fit-content;margin:auto;padding:7px 16px;color:#105479;border-radius:20px;background:#ffffffb0}.aboutGame[open]{padding:10px 16px 4px;border-radius:18px;background:#ffffffd9}.aboutGame[open] summary{background:#e4f6ff}.aboutGame p{color:#23495d}.aboutGame+.actions{margin-top:10px}@media(max-height:720px){.home:has(.aboutGame) svg{height:18svh}.aboutGame+.actions button{padding:12px 18px}}.soloGoal{display:none}#n:has(button:first-child.selected:only-child)+.soloGoal,.panel:has(#n button:nth-child(6)) #n:has(button:first-child.selected)+.soloGoal{display:block;background:#fff1ca;color:#513c12;padding:10px;border-radius:12px;font-weight:bold;font-size:14px}</style><script>/*Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
 
 (The MIT License)
 
@@ -222,11 +222,11 @@ function aboutGame(){
  '<p>Turn gift giving into a holiday quest where each child collects their own treats. Or turn your gift exchange with friends into an exciting game where luck decides what goes into each box!</p><p>You decide how many gifts to include and what they are. Pick from the list, add your own or let the game choose at random.</p><p><b>On one device</b>, play solo or take turns with friends.</p><p><b>On separate devices</b>, one player selects “Host online”, sets the player count and shares the code. Everyone else selects “Join with code”, enters the code and their name, and picks a pawn. The host keeps the tab open.</p>')+'</details>'
 }
 function home(l=lang){
- lang=l;footer();document.documentElement.lang=l?'en':'uk'
+ if(l!==lang){lang=l;metric('language_selected')}footer();document.documentElement.lang=l?'en':'uk'
  main.innerHTML='<section class="home">'+$('#art').innerHTML+'<div class="cap">✦ &nbsp; '+t('1–6 гравців · онлайн або поруч','1–6 players · online or together')+' &nbsp; ✦</div><h1>'+t('Новорічні<br>перегони','New Year<br>Race')+'</h1>'+aboutGame()+'<div class="actions">'+btn(t('На одному пристрої','One device'),'setup(false)','primary')+btn(t('Створити онлайн-гру','Host online'),'setup(true)')+btn(t('У мене є код','Join with code'),'join()')+'</div>'+btn(l?'Українська':'English','home(1-lang)','link')+btn(t('Каталог','Games'),'catalog()','link')+rules()+'</section>'
 }
 function rules(){return '<details><summary>'+t('Як грати','How to play')+'</summary>'+t('Червона стрілка показує наступний крок. Кидайте кубик по черзі. Рухайтеся за номерами до 80 або далі. У соло є 24 ходи, зокрема пропуски. У групі перший на фініші забирає суперподарунок.','The red arrow shows your next step. Roll in turn. Follow the numbers to 80 or beyond. Solo gives you 24 turns including skips. In a group the first to finish takes the grand prize.')+'<p>'+t('Зелений + веде вперед, червоний − назад, фіолетова стрілка переносить на вказаний номер. ⌛ Пропустіть наступний хід. Призи на зупинці, зокрема після стрибка, дістаються лише першому гравцеві.','Green + moves forward, red − moves back, a purple arrow takes you to that number. ⌛ Skip your next turn. Each prize goes to the first player to land there, including after a jump.')+'</p>🎭 '+t('У групі можна забрати один подарунок суперника. Якщо подарунків у суперників немає, ви берете найближчий вільний з поля, якщо він є.','In groups, take a gift from a rival. If rivals have none, take the closest unclaimed gift if available.')+'</details>'}
-function intro(){main.innerHTML='<section class="welcome">'+$('#welcomeArt').innerHTML+'<div class="wordmark" lang="en">Surprise Box</div><h1>Коробка сюрпризів</h1><p>Оберіть мову <span>·</span> <span lang="en">Choose a language</span></p><div class="actions">'+btn('Українська','catalog(0)','primary')+btn('English','catalog(1)')+'</div></section>'}
+function intro(){main.innerHTML='<section class="welcome">'+$('#welcomeArt').innerHTML+'<div class="wordmark" lang="en">Surprise Box</div><h1>Коробка сюрпризів</h1><p>Оберіть мову <span>·</span> <span lang="en">Choose a language</span></p><div class="actions">'+btn('Українська','languageChosen(0)','primary')+btn('English','languageChosen(1)')+'</div></section>'}
 function identity(used=[]){
  color=colors.findIndex((_,i)=>!used.includes(i))
  return '<label>'+t('Ваше ім’я','Your name')+'<input id=name maxlength=22 autocomplete=off placeholder="'+t('Наприклад, Марія','e.g. Alice')+'"></label><label>'+t('Колір фішки','Pawn color')+'</label><div class=row id=colors>'+colors.map((_,i)=>'<button aria-label="'+t(['Червона','Синя','Жовта','Зелена','Фіолетова','Рожева'][i],['Red','Blue','Yellow','Green','Purple','Pink'][i])+'" '+(used.includes(i)?'disabled':'')+' class="'+(color===i?'selected':'')+'" onclick="selectOne(this);color='+i+'">'+pawn(i)+'</button>').join('')+'</div>'
@@ -234,8 +234,9 @@ function identity(used=[]){
 function selectOne(b){b.parentNode.querySelector('.selected')?.classList.remove('selected');b.classList.add('selected')}
 function options(big=false){return gifts.map((_,i)=>(i>=30)===big?'<option value="'+i+'">'+gift(i)+'</option>':'').join('')+'<option value="own">'+t('Свій варіант…','Custom…')+'</option>'}
 function picker(big=false){return '<div><select onchange="this.nextElementSibling.hidden=this.value!==\'own\'">'+options(big)+'</select><input hidden maxlength=65 placeholder="'+t('Назва подарунка','Gift name')+'"></div>'}
+function soloGoal(){return t('🏆 У тебе є 24 ходи, щоб дістатися фінішу й отримати суперприз!','🏆 You have 24 turns to reach the finish and win the grand prize!')}
 function setup(net=false){remote=net;
- main.innerHTML='<section class=panel><h2>'+(remote?t('Онлайн-гра','Online game'):t('Нова гра','New game'))+'</h2>'+(remote?onlineHelp():'')+identity()+'<label>'+t('Гравці разом з вами','Players including you')+'</label><div class=row id=n>'+[1,2,3,4,5,6].slice(+remote).map(i=>btn(i,'selectOne(this)',i===(remote?2:1)?'selected':'')).join('')+'</div><div class=grid>'+[10,2,2,2].map((v,i)=>'<label>'+icons[i]+' '+t(['Подарунки','Шоколадки','Цукерки','Мандаринки'][i],['Gifts','Chocolate bars','Candies','Mandarins'][i])+'<input type=number min=0 max=56 value='+v+' oninput="items()"></label>').join('')+'</div><small id=total></small><select id=mode onchange="items()"><option>'+t('Випадкові подарунки','Random gifts')+'</option><option>'+t('Вибрати подарунки вручну','Choose gifts manually')+'</option></select><div id=items></div><label>🏆 '+t('Суперподарунок','Grand prize')+'</label><div id=big>'+picker(true)+'</div>'+btn(t('Створити гру','Create game'),'start()','primary')+back()+'</section>';items()
+ main.innerHTML='<section class=panel><h2>'+(remote?t('Онлайн-гра','Online game'):t('Нова гра','New game'))+'</h2>'+(remote?onlineHelp():'')+identity()+'<label>'+t('Гравці разом з вами','Players including you')+'</label><div class=row id=n>'+[1,2,3,4,5,6].slice(+remote).map(i=>btn(i,'selectOne(this)',i===(remote?2:1)?'selected':'')).join('')+'</div><p class=soloGoal>'+soloGoal()+'</p><div class=grid>'+[10,2,2,2].map((v,i)=>'<label>'+icons[i]+' '+t(['Подарунки','Шоколадки','Цукерки','Мандаринки'][i],['Gifts','Chocolate bars','Candies','Mandarins'][i])+'<input type=number min=0 max=56 value='+v+' oninput="items()"></label>').join('')+'</div><small id=total></small><select id=mode onchange="items()"><option>'+t('Випадкові подарунки','Random gifts')+'</option><option>'+t('Вибрати подарунки вручну','Choose gifts manually')+'</option></select><div id=items></div><label>🏆 '+t('Суперподарунок','Grand prize')+'</label><div id=big>'+picker(true)+'</div>'+btn(t('Створити гру','Create game'),'start()','primary')+back()+'</section>';items()
 }
 const counts=()=>Array.from(document.querySelectorAll('.grid input'),x=>x.valueAsNumber)
 function items(){
@@ -279,6 +280,7 @@ function network(owner){
  let ready=false
  function fail(){
  if(s?.end)return
+ if(!reportedError){reportedError=true;metric('connection_error',{role:host?'host':'guest'})}
  if(host&&ready){error(t('Втрачено зв’язок із PeerJS','PeerJS disconnected'));return}
  notice(t('Немає зв’язку. Перевірте код і мережу. Для повернення введіть той самий код.','Unable to connect. Check your code and network. Use the same code to rejoin.'))
  }
@@ -289,14 +291,14 @@ function network(owner){
  peer.on('connection',c=>{if(host)accept(c);else c.close()})
  peer.on('open',()=>{
  if(ready)return
- if(host){ready=true;draw();return}
+ if(host){ready=true;metric('room_created',gameParams());draw();return}
  link=peer.connect(prefix+code,{reliable:true,serialization:'json'})
  link.on('open',()=>link.send({op:'peek',key}))
  link.on('close',fail);link.on('error',fail)
  link.on('data',m=>{
  ready=true;clearTimeout(timeout)
  if(m.state){
- id=m.id;rev=m.rev;s=m.state;put('seat-'+code,{key,until:Date.now()+86400000});draw()
+ let first=!s;id=m.id;rev=m.rev;s=m.state;if(first)metric('room_joined',gameParams());put('seat-'+code,{key,until:Date.now()+86400000});draw()
  }else if(m.used){
  main.innerHTML='<section class=panel><h2>'+code+'</h2>'+identity(m.used)+btn(t('Приєднатися','Join'),'enterRoom()','primary')+reloadBtn()+'</section>'
  if(m.retry)error(t('Колір зайнято','Color taken'))
@@ -434,7 +436,7 @@ function finish(){
  dlg.showModal()
 }
 function resetGame(){drop(local?'solo':'room');location.reload()}
-function draw(){if(local)id=s.turn;
+function draw(){if(local)id=s.turn;measureGame();
  footer()
  if(local)put('solo',{s,until:Date.now()+86400000})
  
@@ -442,7 +444,7 @@ function draw(){if(local)id=s.turn;
  let opening=!$('.board');let e=s.events.at(-1),me=s.turn===id,live=s.players.length===s.n
  if(!live){main.innerHTML='<section class=panel><h2>'+t('Код гри','Game code')+'</h2><div class=code>'+code+'</div>'+btn(t('Копіювати код','Copy code'),"copyCode(this)")+'<p>'+t('Очікуємо гравців','Waiting for players')+' · '+s.players.length+' / '+s.n+'</p>'+roster()+onlineHelp()+reloadBtn()+'<p>'+t('Гра почнеться, коли всі приєднаються.','The game starts when everyone joins.')+'</p></section>';return}
  let action=s.end?btn(t('Результати','Results'),'finish()','primary'):!me?'<p>'+t('Очікуємо на хід…','Waiting for move…')+'</p>':s.steal?'<strong>'+t('Пограбувати суперника','Steal a gift')+'</strong>'+s.players.map((p,i)=>i===id?'':p.bag.filter(a=>!a.k).map(a=>btn(nameOf(i)+' · '+award(a),'move('+a.i+')')).join('')).join(''):btn(s.players[id].skip?t('Пропустити хід','Skip turn'):t('🎲 Кинути кубик','🎲 Roll dice'),'move()','primary')
- main.innerHTML='<div class=head><b>❄　'+title()+'</b><span>'+(!local?code:s.n===1?t('Соло','Solo'):t('Разом','Together'))+'　'+t('Хід ','Turn ')+s.round+(s.n===1?' / '+(s.limit||24):'')+'</span></div><div class=layout>'+board()+'<section class=panel><div class=cap>'+(s.end?t('Гру завершено','Game over'):(s.n===1||(!local&&me))?t('Ваш хід','Your turn'):t('Зараз ходить','Playing now'))+'</div><h2>'+pawn(s.players[s.turn].color)+' '+nameOf(s.turn)+'</h2><section id=action>'+action+'</section><div class=notice>'+(e?eventText(e):t('До фінішу 80 кроків!','80 steps to the finish!'))+'</div><p>'+t('Гравці','Players')+' · '+s.n+'</p>'+roster()+'<p>🏆 '+gift(s.big)+'</p>'+rules()+'<details><summary>'+t('Історія ходів','Move history')+'</summary>'+s.events.slice().reverse().map(x=>'<p>'+eventText(x)+'</p>').join('')+'</details>'+(local?btn(t('До меню','Main menu'),'location.reload()','link'):'')+'</section></div>'
+ main.innerHTML='<div class=head><b>❄　'+title()+'</b><span>'+(!local?code:s.n===1?t('Соло','Solo'):t('Разом','Together'))+'　'+t('Хід ','Turn ')+s.round+(s.n===1?' / '+(s.limit||24):'')+'</span></div><div class=layout>'+board()+'<section class=panel><div class=cap>'+(s.end?t('Гру завершено','Game over'):(s.n===1||(!local&&me))?t('Ваш хід','Your turn'):t('Зараз ходить','Playing now'))+'</div><h2>'+pawn(s.players[s.turn].color)+' '+nameOf(s.turn)+'</h2><section id=action>'+action+'</section><div class=notice>'+(e?eventText(e):s.n===1?soloGoal():t('До фінішу 80 кроків!','80 steps to the finish!'))+'</div><p>'+t('Гравці','Players')+' · '+s.n+'</p>'+roster()+'<p>🏆 '+gift(s.big)+'</p>'+rules()+'<details><summary>'+t('Історія ходів','Move history')+'</summary>'+s.events.slice().reverse().map(x=>'<p>'+eventText(x)+'</p>').join('')+'</details>'+(local?btn(t('До меню','Main menu'),'location.reload()','link'):'')+'</section></div>'
  if(opening)window.scrollTo(0,0)
  if(e&&e.die&&seen<s.round){
  seen=s.round
@@ -456,32 +458,78 @@ function draw(){if(local)id=s.turn;
 }
 async function copyCode(b){try{await navigator.clipboard.writeText(code);b.textContent='✓'}catch{let r=document.createRange();r.selectNodeContents($('.code'));getSelection().removeAllRanges();getSelection().addRange(r)}}
 const cfg=/*CONFIG*/{}
-const games=[{name:['Новорічні перегони','New Year Race'],description:['Святковий квест для дітей або обмін подарунками з друзями.','A holiday quest for kids or a fun gift exchange with friends.'],open:()=>home()}]
+const games=[{name:['Новорічні перегони','New Year Race'],description:['Святковий квест для дітей або обмін подарунками з друзями.','A holiday quest for kids or a fun gift exchange with friends.'],open:()=>{metric('game_selected');home()}}]
 const web=false
 function get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function drop(k){try{localStorage.removeItem(k)}catch{}}
-let consent=false,visited=false,adTimer
-function metric(event){
- if(!web||!consent)return
- fetch('./',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'metric',event}),keepalive:true}).catch(()=>{})
+const gaID='G-S55K7EG60K', pref='surpriseBox.analytics.v1'
+const analyticsSite=location.origin==='https://tania-tatula.github.io'&&location.pathname.startsWith('/surprise-box-play/')
+let consent=analyticsSite?get(pref):false,loaded=false,selected=false,playing=false,finished=false,lastAward=0,reportedError=false
+function gtag(){window.dataLayer.push(arguments)}
+function loadGA(){
+ if(!analyticsSite||consent!==true||loaded)return
+ loaded=true;window['ga-disable-'+gaID]=false;window.dataLayer=window.dataLayer||[]
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+ gtag('js',new Date())
+ let source=''
+ try{source=new URL(document.referrer).origin}catch{}
+ gtag('config',gaID,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'none',cookie_path:'/surprise-box-play/',cookie_expires:7776000,page_location:location.origin+'/surprise-box-play/',page_referrer:source,page_title:'Surprise Box',send_page_view:true})
+ const tag=document.createElement('script')
+ tag.async=true;tag.referrerPolicy='no-referrer';tag.src='https://www.googletagmanager.com/gtag/js?id='+gaID
+ document.head.append(tag)
 }
-function visit(){if(!visited&&consent){visited=true;metric('visit')}}
-function chooseStats(v){consent=v;put('statistics',v);visit();dlg.close();footer()}
+function metric(event,params={}){
+ if(consent!==true||!loaded)return
+ gtag('event',event,{send_to:gaID,ui_language:lang?'en':'uk',...params})
+}
+function languageChosen(l){lang=l;
+ selected=true;loadGA();metric('language_selected');catalog(lang)
+}
+function chooseStats(v){
+ consent=v;put(pref,v)
+ if(v){loadGA();if(selected)metric('language_selected')}
+ else{
+ try{sessionStorage.removeItem('sbStarted')}catch{}
+ window['ga-disable-'+gaID]=true
+ for(let name of ['_ga','_ga_S55K7EG60K'])document.cookie=name+'=; Max-Age=0; Path=/surprise-box-play/; Secure; SameSite=Lax'
+ }
+ dlg.close();footer()
+}
+window.addEventListener('storage',e=>{
+ if((e.key===pref||e.key===null)&&e.newValue!=='true'){consent=false;window['ga-disable-'+gaID]=true;footer()}
+})
+function gameParams(){return {game_mode:local?(s.n===1?'solo':'shared'):'online',player_count:s.n}}
+function measureGame(){
+ if(!local&&!host||s.players.length!==s.n)return
+ let params=gameParams()
+ if(!playing){
+ playing=true
+ if(s.round){lastAward=s.round;finished=s.end;metric('game_resumed',params);return}
+ if(consent===true){
+ try{if(sessionStorage.getItem('sbStarted'))metric('game_restarted',params)
+ sessionStorage.setItem('sbStarted','1')}catch{}
+ }
+ metric('game_start',params)
+ }
+ let e=s.events.at(-1)
+ if(e?.award&&lastAward!==s.round){lastAward=s.round;metric('gift_won',{...params,prize_type:['gift','chocolate','candy','mandarin'][e.award.k]})}
+ if(s.end&&!finished){finished=true;metric('game_completed',{...params,turn_count:s.round,outcome:s.win==null?'out_of_turns':'finish'})}
+}
 function footer(){
- $('footer').innerHTML=(web&&get('statistics')==null?'<div class=opt>'+t('Дозволити підрахунок відвідувань і подій без імен та ідентифікаторів?','Allow visit and event counts without names or identifiers?')+btn(t('Так','Allow'),'chooseStats(true)')+btn(t('Ні','Decline'),'chooseStats(false)')+'</div>':'')+btn(t('Конфіденційність і дані','Privacy & data'),'info(0)','link')+btn(t('Умови гри','Terms of play'),'info(1)','link')
+ $('footer').innerHTML=(analyticsSite&&consent==null?'<div class=opt>'+t('Для дорослих. Дозволити Google Analytics використовувати cookies для статистики відвідувань і гри? Діти можуть грати без аналітики.','Adults only. Allow Google Analytics cookies to measure visits and gameplay? Children can play without analytics.')+'<br>'+btn(t('Без аналітики','No analytics'),'chooseStats(false)')+btn(t('Дозволити','Allow'),'chooseStats(true)')+'</div>':'')+btn(t('Конфіденційність і дані','Privacy & data'),'info(0)','link')+btn(t('Умови гри','Terms of play'),'info(1)','link')
 }
 function info(terms){
  const policy=t('Ця версія зберігає партію у вашому браузері для відновлення протягом доби. Використовуйте псевдоніми.','This version saves your game locally for recovery within 24 hours. Use nicknames.')
- const stats=onlineHelp()+t('Гра не збирає статистики. GitHub Pages може фіксувати IP-адреси для безпеки.','The game collects no statistics. GitHub Pages may log IP addresses for security.')
+ const stats=onlineHelp()+t('Лише за згодою дорослого Google Analytics отримує дані про браузер, пристрій, джерело переходу та події гри. Cookies допомагають розрізняти візити. Імена, коди кімнат і назви призів не включаємо в події. Рекламну персоналізацію вимкнено. Вибір зберігається в браузері. Тут можна відкликати згоду на майбутнє. GitHub Pages може вести технічні журнали.','With adult consent, Google Analytics receives browser, device, referral and game event data. Cookies distinguish visits. We exclude player names, room codes and prize names from events. Ad personalization is off. Your choice is saved in your browser and can be withdrawn here for future visits. GitHub Pages may keep technical logs.')+' <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">Google ↗</a>'
  const rulesText=t('Грайте по черзі локально або онлайн. Призи віртуальні. Реальні подарунки за бажанням готує організатор.','Take turns locally or online. Prizes are virtual. The host can provide real gifts separately.')
- dlg.innerHTML='<h2>'+t(terms?'Умови гри':'Конфіденційність',terms?'Terms of play':'Privacy')+'</h2><article>'+(terms?rulesText:policy+'<p>'+stats+'</p>')+'</article><p>'+esc(cfg.operator)+' '+esc(cfg.contact)+'</p>'+(!terms&&web?btn(consent?t('Вимкнути статистику','Disable statistics'):t('Дозволити статистику','Allow statistics'),'chooseStats(!consent)'):'')+(!terms?btn(t('Очистити локальні збереження','Clear local saves'),'clearLocal()'):'')+btn(t('Закрити','Close'),'dlg.close()','primary')
+ dlg.innerHTML='<h2>'+t(terms?'Умови гри':'Конфіденційність',terms?'Terms of play':'Privacy')+'</h2><article>'+(terms?rulesText:policy+'<p>'+stats+'</p>')+'</article><p>'+esc(cfg.operator)+' '+esc(cfg.contact)+'</p>'+(!terms&&analyticsSite?btn(consent?t('Вимкнути статистику','Disable statistics'):t('Дозволити статистику','Allow statistics'),'chooseStats(!consent)'):'')+(!terms?btn(t('Очистити локальні збереження','Clear local saves'),'clearLocal()'):'')+btn(t('Закрити','Close'),'dlg.close()','primary')
  dlg.showModal()
 }
-function clearLocal(){for(let k of ['solo','room','statistics'])drop(k);location.reload()}
+function clearLocal(){chooseStats(false);for(let k of ['solo','room','statistics',pref])drop(k);location.reload()}
 function recent(k){let v=get(k);if(v&&Date.now()<v.until)return v;drop(k);return null}
 function catalog(l=lang){
- lang=l;document.documentElement.lang=l?'en':'uk';footer()
+ if(l!==lang){lang=l;metric('language_selected')}document.documentElement.lang=l?'en':'uk';footer()
  main.innerHTML='<section class="shelf"><div class=cap>✦ '+t('Коробка сюрпризів','Surprise Box')+' ✦</div><h1>'+t('Оберіть гру','Choose a game')+'</h1>'+games.map((g,i)=>'<div class="panel card"><div class=cover>'+$('#art').innerHTML+'</div><div class=about><div class=cap>'+t('1–6 гравців · онлайн або поруч','1–6 players · online or together')+'</div><h2>'+g.name[l]+'</h2><p>'+g.description[l]+'</p>'+btn(t('Грати →','Play →'),'games['+i+'].open()','primary')+'</div></div>').join('')+(recent('solo')?btn(t('Продовжити гру','Resume game'),'resumeSolo()'):'')+(web&&recent('room')?btn(t('Повернутися до кімнати','Resume room')+' '+esc(recent('room').code),'resumeRoom()'):'')+btn(l?'Українська':'English','catalog(1-lang)','link')+'</section>'
 }
 function resumeSolo(){let v=recent('solo');if(!v)return catalog();local=true;s=v.s;id=0;seen=s.round;draw()}
